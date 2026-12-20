@@ -14,7 +14,7 @@ public class TopologyConfig {
                                          @Value("${app.topics.ordersCreated}") String inTopic,
                                          @Value("${app.topics.ordersEnriched}") String outTopic) {
     var source = builder.stream(inTopic, Consumed.with(Serdes.String(), Serdes.String()));
-    var enriched = source.mapValues(v -> v.replaceFirst("\}$", ",\"enriched\":true}"));
+    var enriched = source.mapValues(v -> v.replaceFirst("\\}$", ",\"enriched\":true}"));
     enriched.to(outTopic, Produced.with(Serdes.String(), Serdes.String()));
     return source;
   }
